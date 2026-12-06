@@ -1,0 +1,50 @@
+
+name: ELEMENTAL SAIYAN Build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Descargar Forge MDK 1.20.1
+        run: |
+          mkdir -p "$RUNNER_TEMP/forge"
+          curl -L "https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.1-47.2.0/forge-1.20.1-47.2.0-mdk.zip" -o "$RUNNER_TEMP/forge/mdk.zip"
+          unzip -q "$RUNNER_TEMP/forge/mdk.zip" -d "$RUNNER_TEMP/forge"
+
+      - name: Incorporar nuestro código
+        run: |
+          if [ -d "$GITHUB_WORKSPACE/src" ]; then
+            cp -a "$GITHUB_WORKSPACE/src" "$RUNNER_TEMP/forge/"
+          fi
+
+      - name: Compilar el mod
+        working-directory: ${{ runner.temp }}/forge
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon build
+
+      - name: Guardar archivo JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: ELEMENTAL-SAIYAN-1.20.1
+          path: |
+            ${{ runner.temp }}/forge/build/libs/*.jar
+            !${{ runner.temp }}/forge/build/libs/*-sources.jar
