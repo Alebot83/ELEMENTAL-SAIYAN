@@ -29,6 +29,15 @@ jobs:
           curl -L "https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.1-47.2.0/forge-1.20.1-47.2.0-mdk.zip" -o "$RUNNER_TEMP/forge/mdk.zip"
           unzip -q "$RUNNER_TEMP/forge/mdk.zip" -d "$RUNNER_TEMP/forge"
 
+      - name: Configurar identidad ELEMENTAL SAIYAN
+        working-directory: ${{ runner.temp }}/forge
+        run: |
+          sed -i 's/^mod_id=.*/mod_id=elementalsaiyan/' gradle.properties
+          sed -i 's/^mod_name=.*/mod_name=ELEMENTAL SAIYAN/' gradle.properties
+          sed -i 's/^mod_version=.*/mod_version=0.1.0/' gradle.properties
+          sed -i 's/^mod_group_id=.*/mod_group_id=com.elementalsaiyan/' gradle.properties
+          find src/main/java -name 'ExampleMod.java' -delete
+
       - name: Incorporar nuestro código
         run: |
           if [ -d "$GITHUB_WORKSPACE/src" ]; then
