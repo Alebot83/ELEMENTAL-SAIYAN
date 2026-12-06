@@ -1,0 +1,13 @@
+
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="elementalsaiyan"
+version="0.1.0"
+displayName="ELEMENTAL SAIYAN"
+authors="Alejandro"
+description='''
+Controla el agua, domina el Ki y conviertete en Super Saiyan.
+'''
